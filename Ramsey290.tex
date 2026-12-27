@@ -1,0 +1,163 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,booktabs}
+\usepackage[margin=0.85in,top=0.7in,bottom=0.8in,footskip=0.4in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The book Ramsey number R(B72, B73) is 291},pdfauthor={Juan Luis Linares O.}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\setlength{\parskip}{2pt}
+\makeatletter\renewcommand\section{\@startsection{section}{1}{\z@}{-1.6ex plus -.4ex}{.7ex}{\normalfont\large\bfseries}}\makeatother
+\setlength{\parindent}{1em}
+\begin{document}
+\begin{center}
+{\LARGE The book Ramsey number \(R(B_{72},B_{73})\) is \(291\)}\\[7pt]
+{\large Juan Luis Linares O.}\\[2pt]
+{\small\href{https://orcid.org/0009-0007-6510-8409}{ORCID 0009-0007-6510-8409}}\\[4pt]
+26 December 2026
+\end{center}
+\begin{abstract}
+We exhibit a red--blue coloring of \(K_{290}\) with at most 71 red triangles
+through each red edge and at most 72 blue triangles through each blue edge.
+Two subsets of \(\Z/145\Z\) specify the entire coloring, and its verification
+reduces to 72 integer inequalities. The construction attains the upper bound of
+Rousseau and Sheehan, so \(R(B_{72},B_{73})=291\).
+The accompanying Lean 4 file proves both bounds.
+\end{abstract}
+\section{The result}
+A book \(B_k\) consists of \(k\) triangles sharing a common edge, called the spine.
+Copies need not be induced. Thus the number of pages available at a spine
+is the number of common neighbors in its own color.
+The Ramsey number \(R(B_s,B_t)\) is the least \(N\) for which every red--blue
+edge coloring of \(K_N\) contains a red \(B_s\) or a blue \(B_t\).
+
+\noindent\textbf{Theorem.} \(R(B_{72},B_{73})=291\).
+
+Rousseau and Sheehan \cite{RS} proved \(R(B_{n-1},B_n)\leq 4n-1\), and
+Wesley \cite{W} conjectured that equality always holds.
+For \(n=73\) the Paley graph on \(289=17^2\) vertices and its complement are strongly
+regular with parameters \((289,144,71,72)\), so neither color contains a \(B_{72}\).
+The value was therefore known to be 290 or 291, and we show that it is 291.
+Here \(2n-1=145=5\cdot29\) is not a prime power. A conference graph on 145 vertices
+would also settle this case \cite[Theorem~2]{CW}, but we are not aware of one.
+After \(n=64\), \(65\) and \(68\), settled in \cite{L64,L65,L68}, this was the smallest remaining open
+case in the table of Chung and Wesley \cite[Appendix~A]{CW} and in its updated
+online version \cite{T}, consulted on 26 December 2026. According to that table, the next
+open case is \(n=76\).
+
+\section{The coloring}
+We use two circulant blocks whose internal graphs are complementary. Graphs of this
+type were used for book Ramsey numbers by Lidick\'y, McKinley, Pfender and
+Van~Overberghe \cite{LMPV} and by Wesley \cite{W}.
+Write \(G=\Z/145\Z\). Take \(A=D\cup(-D)\), where the positive representatives
+in \(D\) and the cross-block set \(B\) are given below.
+\begin{center}
+\begin{minipage}{.97\linewidth}
+\small
+\begin{verbatim}
+D = {1, 6, 8, 9, 15, 20, 22, 23, 24, 25, 26, 27, 28, 32, 35, 36, 38, 39,
+     41, 42, 45, 46, 47, 49, 50, 51, 54, 56, 58, 60, 61, 64, 66, 67, 69,
+     71}
+B = {0, 1, 2, 8, 9, 10, 12, 14, 18, 19, 20, 22, 24, 25, 28, 31, 34, 37,
+     39, 42, 43, 45, 49, 50, 51, 55, 56, 57, 58, 62, 63, 64, 65, 66, 67,
+     68, 69, 70, 71, 72, 73, 76, 77, 79, 81, 89, 90, 93, 94, 97, 100, 101,
+     102, 105, 106, 107, 109, 110, 111, 113, 116, 118, 122, 127, 128, 129,
+     132, 133, 134, 135, 137, 143}
+\end{verbatim}
+\end{minipage}
+\end{center}
+The vertices are \(X_i,Y_i\) for \(i\in G\). For distinct endpoints the red edges
+are precisely
+\[
+  X_iX_j\ \text{if }j-i\in A,\qquad Y_iY_j\ \text{if }j-i\notin A,\qquad
+  X_iY_j\ \text{if }j-i\in B.
+\]
+All remaining edges are blue. Since \(A=-A\), the two internal rules are
+symmetric. In the cross-block rule we always subtract the \(X\)-index from the
+\(Y\)-index. As \(|A|=|B|=72\), every vertex has red degree 144.
+
+\section{Counting pages}
+For a red cross edge \(X_iY_j\) with \(d=j-i\), count \(X_{i+t}\) and \(Y_{j-t}\)
+for each \(t\ne 0\). Exactly one of their internal edges to the spine is red.
+Both candidate cross edges have difference \(d-t\). The red page count is
+therefore \(|B|-1=71\). For a blue cross edge the same argument gives
+\(|G\setminus B|-1=72\) blue pages.
+
+For \(S\subseteq G\), let \(c_S(d)=\sum_{i\in G}\ind_S(i)\ind_S(i+d)\).
+For \(d\ne0\) write \(a=\ind_A(d)\), \(s=c_A(d)+c_B(d)\), and
+\[
+ u(d)=72-a-s.
+\]
+Expanding the complementary indicators gives
+\(c_{G\setminus B}(d)=1+c_B(d)\) and
+\(c_{G\setminus(A\cup\{0\})}(d)=2a-1+c_A(d)\).
+If \(a=1\), the internal red spine in \(X\) has \(s\) pages and the blue spine
+in \(Y\) has \(s+1\). If \(a=0\), the red spine in \(Y\) has \(s-1\) and the blue
+spine in \(X\) has \(s\). In both cases these counts equal \(71-u(d)\) and
+\(72-u(d)\), respectively. The coloring thus avoids both books exactly when
+\(u(d)\geq0\) for all \(d\neq0\).
+
+Since \(u(d)=u(-d)\), it suffices to evaluate \(d=1,\ldots,72\). The nonzero values are
+\begin{center}
+\small
+\begin{tabular}{cl}
+\toprule
+\(u(d)\) & Distances \(d\)\\
+\midrule
+1 & 1, 5, 11, 14, 19, 22, 23, 31, 34, 35, 37, 38, 39, 40, 41, 42, 43, 46, 50, 53, 54, 58, 61, 64, 65, 69, 71\\
+2 & 16, 17, 28\\
+3 & 29\\
+\bottomrule
+\end{tabular}
+\end{center}
+and \(u(d)=0\) at the other 41 distances. In particular, \(u\geq0\) throughout.
+A direct count over all unordered pairs of vertices yields the following independent check.
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Pages & 68 & 69 & 70 & 71 & 72 & Edges\\
+\midrule
+Red & 145 & 435 & 3,915 & 16,385 & 0 & 20,880\\
+Blue & 0 & 145 & 435 & 3,915 & 16,530 & 21,025\\
+\bottomrule
+\end{tabular}
+\end{center}
+This coloring avoids both books, so \(R(B_{72},B_{73})\geq291\).
+With the upper bound of \cite{RS} this proves the theorem. \hfill\(\square\)
+
+\section{Verification}
+In \texttt{Ramsey290.lean}, the theorem \texttt{ramsey\_B72\_B73\_eq\_291} combines both
+bounds. The file checks the coloring by translation and proves the upper bound
+for arbitrary symmetric colorings of \(K_{291}\), without assuming \cite{RS}.
+Two further programs, in Python and in S1N-PROG, build the full coloring and
+examine all 41,905 edges.
+
+The coloring was found by a computer search in which \(A\) is fixed and \(B\) varies.
+The search only proposes the sets. The proof does not depend on it.
+The author used S1N, his own system, with AI assistance from Claude, Gemini and OpenAI Codex
+for search, verification, formalization and preparation of this note, and takes
+responsibility for its content.
+
+\begin{thebibliography}{9}\footnotesize\raggedright\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{CW} S. Chung and W.~J. Wesley, Constructions for nearly diagonal book Ramsey numbers,
+\href{https://arxiv.org/abs/2610.36522v1}{arXiv:2610.36522v1} (2026).
+\bibitem{LMPV} B. Lidick\'y, G. McKinley, F. Pfender and S. Van Overberghe,
+Small Ramsey numbers for books, wheels, and generalizations,
+\emph{Electron. J. Combin.} \textbf{32} (2025), P4.64.
+\href{https://doi.org/10.37236/13577}{doi:10.37236/13577}.
+\bibitem{L64} J.~L. Linares O., The book Ramsey number \(R(B_{63},B_{64})\) is 255, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.25422277}{doi:10.5281/zenodo.25422277}.
+\bibitem{L65} J.~L. Linares O., The book Ramsey number \(R(B_{64},B_{65})\) is 259, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.25432296}{doi:10.5281/zenodo.25432296}.
+\bibitem{L68} J.~L. Linares O., The book Ramsey number \(R(B_{67},B_{68})\) is 271, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.25654939}{doi:10.5281/zenodo.25654939}.
+\bibitem{RS} C.~C. Rousseau and J. Sheehan, On Ramsey numbers for books,
+\emph{J. Graph Theory} \textbf{2} (1978), 77--87.
+\href{https://doi.org/10.1002/jgt.3190020110}{doi:10.1002/jgt.3190020110}.
+\bibitem{W} W.~J. Wesley, Lower bounds for book Ramsey numbers,
+\emph{Discrete Math.} \textbf{349} (2026), 114913.
+\href{https://doi.org/10.1016/j.disc.2025.114913}{doi:10.1016/j.disc.2025.114913}.
+\bibitem{T} W.~J. Wesley, Combinatorial data, table of \(R(B_{n-1},B_n)\) for \(n\leq200\),
+\href{https://sites.google.com/view/wjwesley/combinatorial-data}{sites.google.com/view/wjwesley/combinatorial-data}.
+\end{thebibliography}
+\end{document}
