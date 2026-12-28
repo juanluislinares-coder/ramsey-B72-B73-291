@@ -2,6 +2,8 @@
 
 Juan Luis Linares O. (ORCID https://orcid.org/0009-0007-6510-8409) · 26 December 2026 · S1N
 
+Spanish version: Ramsey290_es.pdf (source Ramsey290_es.tex) is the same note in Spanish, and LEEME.md is this page in Spanish.
+
 B_k is the book with k pages, that is, k triangles sharing an edge. This package gives a red/blue coloring of K_290 with no red B_72 and no blue B_73. With the upper bound R(B_{n-1}, B_n) <= 4n-1 of Rousseau and Sheehan (1978) this proves R(B_72, B_73) = 291, the case n = 73. The value was known to be 290 or 291.
 
 | File | Content |
